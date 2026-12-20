@@ -9,11 +9,20 @@
     "lint": "eslint"
   },
   "dependencies": {
+    "@fontsource/caveat": "^5.3.1",
+    "@fontsource/cormorant-garamond": "^5.3.1",
+    "@fontsource/dancing-script": "^5.3.1",
+    "@fontsource/great-vibes": "^5.3.1",
+    "@fontsource/quicksand": "^5.3.1",
+    "framer-motion": "^15.0.3",
+    "lucide-react": "^1.94.0",
     "next": "16.5.3",
     "react": "19.3.1",
     "react-dom": "19.3.1"
   },
   "devDependencies": {
+    "@next/swc-wasm-nodejs": "^16.5.3",
+    "@tailwindcss/postcss": "^4.3.5",
     "@tailwindcss/turbopack": "4.3.3",
     "@types/node": "^20",
     "@types/react": "^19",

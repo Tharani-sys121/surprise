@@ -1,26 +1,188 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --pastel-pink: #FFD6E5;
+  --baby-pink: #F8BFD4;
+  --pure-white: #FFFFFF;
+  --blush-pink: #FFF0F5;
+  --rose-pink: #E98BAF;
+  --deep-rose: #C85C87;
+  --berry-ink: #4F2035;
+  --mauve-ink: #7B4A60;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-pastel-pink: var(--pastel-pink);
+  --color-baby-pink: var(--baby-pink);
+  --color-pure-white: var(--pure-white);
+  --color-blush-pink: var(--blush-pink);
+  --color-rose-pink: var(--rose-pink);
+  --color-deep-rose: var(--deep-rose);
+  --color-berry-ink: var(--berry-ink);
+  --color-mauve-ink: var(--mauve-ink);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: linear-gradient(180deg, #FFF7FA 0%, #FFF0F5 35%, #FFE4EE 65%, #FFF7FA 100%);
+  color: var(--berry-ink);
+  font-family: "Quicksand", -apple-system, BlinkMacSystemFont, sans-serif;
+  overflow-x: hidden;
+  selection-background-color: #F8BFD4;
+}
+
+::selection {
+  background: #FFD6E5;
+  color: #4F2035;
+}
+
+.font-cursive {
+  font-family: "Great Vibes", cursive;
+}
+
+.font-script {
+  font-family: "Dancing Script", cursive;
+}
+
+.font-handwriting {
+  font-family: "Caveat", cursive;
+}
+
+.font-serif-dreamy {
+  font-family: "Cormorant Garamond", Georgia, serif;
+}
+
+.font-sans-soft {
+  font-family: "Quicksand", sans-serif;
+}
+
+.glass-pink {
+  background: rgba(255, 255, 255, 0.72);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(248, 191, 212, 0.65);
+  box-shadow:
+    0 18px 45px -18px rgba(233, 139, 175, 0.35),
+    inset 0 1px 0 rgba(255, 255, 255, 0.9);
+}
+
+.glass-blush {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.85), rgba(255, 240, 245, 0.75));
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(233, 139, 175, 0.4);
+  box-shadow:
+    0 20px 50px -20px rgba(200, 92, 135, 0.25),
+    inset 0 1px 1px rgba(255, 255, 255, 0.95);
+}
+
+.polaroid-card {
+  background: #FFFFFF;
+  padding: 12px 12px 20px 12px;
+  border-radius: 14px;
+  border: 1px solid rgba(248, 191, 212, 0.55);
+  box-shadow:
+    0 12px 30px -10px rgba(176, 86, 122, 0.2),
+    0 4px 12px rgba(255, 214, 229, 0.45);
+  transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.polaroid-card:hover {
+  box-shadow:
+    0 24px 48px -12px rgba(200, 92, 135, 0.32),
+    0 8px 20px rgba(248, 191, 212, 0.55);
+}
+
+.washi-tape {
+  background: linear-gradient(90deg, rgba(255, 214, 229, 0.82), rgba(248, 191, 212, 0.92), rgba(255, 214, 229, 0.82));
+  box-shadow: 0 2px 6px rgba(200, 92, 135, 0.14);
+  backdrop-filter: blur(4px);
+}
+
+.letter-lined {
+  background-image: repeating-linear-gradient(
+    transparent,
+    transparent 31px,
+    rgba(233, 139, 175, 0.22) 32px
+  );
+  line-height: 32px;
+}
+
+.soft-lace-border {
+  background-image: radial-gradient(circle at 10px 0, transparent 7px, #FFFFFF 7.5px);
+  background-size: 20px 10px;
+}
+
+@keyframes floatDreamy {
+  0%, 100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-14px) rotate(3deg);
+  }
+}
+
+@keyframes wingFlutter {
+  0%, 100% {
+    transform: scaleX(1) scaleY(1);
+  }
+  50% {
+    transform: scaleX(0.58) scaleY(1.04);
+  }
+}
+
+@keyframes shimmerGlow {
+  0% {
+    background-position: -200% center;
+  }
+  100% {
+    background-position: 200% center;
+  }
+}
+
+@keyframes pulseSoftHeart {
+  0%, 100% {
+    transform: scale(1);
+  }
+  30% {
+    transform: scale(1.12);
+  }
+  60% {
+    transform: scale(0.98);
+  }
+}
+
+.animate-float-dreamy {
+  animation: floatDreamy 6s ease-in-out infinite;
+}
+
+.animate-wing-flutter {
+  transform-origin: center;
+  animation: wingFlutter 0.55s ease-in-out infinite;
+}
+
+.animate-heart-beat {
+  animation: pulseSoftHeart 2.2s ease-in-out infinite;
+}
+
+/* Delicate blush scrollbar */
+::-webkit-scrollbar {
+  width: 9px;
+}
+
+::-webkit-scrollbar-track {
+  background: #FFF0F5;
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #F8BFD4, #E98BAF);
+  border-radius: 999px;
+  border: 2px solid #FFF0F5;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #E98BAF;
 }
