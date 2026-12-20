@@ -100,7 +100,7 @@ export function WelcomeHero({
           >
             <BlossomSvg className="w-4 h-4" />
             <span className="text-xs sm:text-sm font-semibold tracking-wider uppercase text-[#C85C87]">
-              25.06.2021 – 20.12.2026 • Dinesh Special
+              Special Happy Day: 21-12-2003 • 25.06.2021 to Forever
             </span>
             <Heart className="w-3.5 h-3.5 text-[#E98BAF] fill-[#E98BAF] animate-heart-beat" />
           </motion.div>
@@ -258,7 +258,7 @@ export function WelcomeHero({
                 Happiest Birthday Dear 🎂💗
               </p>
               <p className="text-[11px] font-semibold text-[#C85C87] tracking-wide">
-                Dinesh • 20.12.2026
+                Dinesh • Special Happy Day 21-12-2003 🎂
               </p>
             </motion.div>
           </div>

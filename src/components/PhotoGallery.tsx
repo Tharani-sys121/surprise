@@ -512,7 +512,7 @@ export function PhotoGallery({
                       type="text"
                       value={newDate}
                       onChange={(e) => setNewDate(e.target.value)}
-                      placeholder="Dec 20, 2026"
+                      placeholder="21-12-2003"
                       className="w-full rounded-xl border border-[#F8BFD4] bg-[#FFF7FA] px-3.5 py-2.5 text-sm text-[#4F2035] focus:outline-none focus:ring-2 focus:ring-[#E98BAF]"
                     />
                   </div>

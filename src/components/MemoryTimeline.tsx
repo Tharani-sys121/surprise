@@ -231,7 +231,7 @@ export function MemoryTimeline({
                     type="text"
                     value={date}
                     onChange={(e) => setDate(e.target.value)}
-                    placeholder="Thethi (e.g., Dec 20)"
+                    placeholder="Thethi (e.g., 21-12-2003)"
                     className="w-full rounded-xl border border-[#F8BFD4] bg-[#FFF7FA] px-3 py-2 text-sm text-[#4F2035]"
                   />
                   <input

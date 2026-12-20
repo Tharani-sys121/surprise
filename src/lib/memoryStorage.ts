@@ -3,8 +3,8 @@ import { ScrapbookData } from "@/types/scrapbook";
 const DB_NAME = "my-little-world-scrapbook";
 const DB_VERSION = 1;
 const STORE_NAME = "scrapbook_store";
-const DATA_KEY = "scrapbook_data_v3_dinesh_photos";
-const LS_FALLBACK_KEY = "my_little_world_scrapbook_fallback_v3_dinesh_photos";
+const DATA_KEY = "scrapbook_data_v4_21dec2003";
+const LS_FALLBACK_KEY = "my_little_world_scrapbook_fallback_v4_21dec2003";
 
 function openScrapbookDB(): Promise<IDBDatabase> {
   return new Promise((resolve, reject) => {

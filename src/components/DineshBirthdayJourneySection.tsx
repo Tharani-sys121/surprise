@@ -45,11 +45,11 @@ const JOURNEY_STEPS = [
       "Ellaa suzhnilaiyilum pakkathulaye ninnu, orutharukku oruthar support-ah irunthu, namba bond innum strong aachu.",
   },
   {
-    date: "20.12.2026",
+    date: "21.12.2026",
     title: "Innum Onna & Unnoda Birthday Celebration 🎂",
-    subtitle: "5+ Varusham Thaandi Innum Strong",
+    subtitle: "Special Happy Day: 21-12-2003 • 5+ Varusham Onna",
     description:
-      "Innaikku ennoda favourite Eruma Maadu birthday-ah celebrate panrom—eppovum pola sirichikitte happy-ah iru da!",
+      "21-12-2003-la porantha ennoda favourite Eruma Maadu birthday-ah innaikku celebrate panrom—eppovum pola sirichikitte happy-ah iru da!",
   },
   {
     date: "Forever ♾️",
@@ -356,7 +356,7 @@ export function DineshBirthdayJourneySection({
                   Innum Continue Aaguthu
                 </p>
                 <p className="text-xs sm:text-sm font-bold text-[#4F2035]">
-                  25.06.2021 → 20.12.2026 → ♾️
+                  25.06.2021 → 21.12.2026 → ♾️
                 </p>
               </div>
             </div>
@@ -467,6 +467,11 @@ export function DineshBirthdayJourneySection({
               <BowSvg className="w-9 h-6" />
               <BlossomSvg className="w-6 h-6" />
             </div>
+            <div>
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-white/90 border border-[#F8BFD4] px-4 py-1 text-xs font-bold uppercase tracking-widest text-[#C85C87] shadow-xs mb-3">
+                🎂 Special Happy Day • 21-12-2003 💗
+              </span>
+            </div>
 
             <motion.h3
               animate={{
@@ -525,7 +530,7 @@ export function DineshBirthdayJourneySection({
                       Dinesh — Ennoda Favourite Eruma Maadu 🐃💗
                     </p>
                     <p className="text-xs font-bold text-[#C85C87]">
-                      20.12.2026 • Birthday Boy 🎂
+                      21-12-2003 • Special Happy Day 🎂
                     </p>
                   </div>
                   <Heart className="w-5 h-5 text-[#E98BAF] fill-[#FFD6E5]" />
@@ -633,7 +638,7 @@ export function DineshBirthdayJourneySection({
 
                   <div className="mt-3 mb-5 flex flex-wrap items-center justify-between gap-2 border-b border-[#FFE4EE] pb-3">
                     <span className="text-xs font-bold uppercase tracking-widest text-[#C85C87]">
-                      25.06.2021 — 20.12.2026 💗
+                      21.12.2003 • 25.06.2021 – Forever 💗
                     </span>
                     <button
                       type="button"
@@ -739,8 +744,9 @@ export function DineshBirthdayJourneySection({
           </p>
 
           <div className="mt-7 space-y-1.5 font-script text-2xl sm:text-3xl font-bold text-[#B84877]">
+            <p>21.12.2003 – Unnoda Special Happy Day 🎂</p>
             <p>25.06.2021 – Namba Beginning.</p>
-            <p>20.12.2026 – Innum Onna Irukkom.</p>
+            <p>21.12.2026 – Innum Onna Irukkom.</p>
             <p>Namba journey innum thodaruthu... ♾️</p>
           </div>
 

@@ -243,7 +243,7 @@ export const DEFAULT_SCRAPBOOK_DATA: ScrapbookData = {
       id: "photo-17",
       src: "/images/dinesh-mem-17.jpg",
       caption: "Night helmet ride & trust-filled paarvai 🏍️✨",
-      date: "December 20, 2026",
+      date: "December 21, 2026",
       category: "forever-memories",
       note: "Entha road-la ponalum, enna situation vanthaalum, namba payanam thodaruthu!",
       tilt: -1.4,
@@ -295,10 +295,10 @@ export const DEFAULT_SCRAPBOOK_DATA: ScrapbookData = {
     },
     {
       id: "tl-5",
-      date: "20 Dec 2026",
+      date: "21 Dec 2026",
       title: "Still Together & Birthday Celebration 🎂",
       caption:
-        "25.06.2021-la start aanathu, innaikku 20.12.2026-la yum innum strong-ah continue aagittu irukku. Happy Birthday da Eruma Maaduuu!",
+        "21-12-2003-la porantha ennoda special person-oda birthday! 25.06.2021-la start aanathu, innaikku 21.12.2026-la yum innum strong-ah continue aagittu irukku.",
       photoSrc: "/images/dinesh-mem-12.jpg",
       location: "Forever ♾️",
       createdAt: 1797724800000,
@@ -334,7 +334,7 @@ export const DEFAULT_SCRAPBOOK_DATA: ScrapbookData = {
       title: "Namba Marakkave Koodaatha Oru Vishayam",
       recipient: "Dinesh — My Brother Forever",
       sender: "Pink Ink-la Save Pannathu ✿",
-      date: "20.12.2026",
+      date: "21-12-2003 • Forever",
       sealLabel: "✿",
       paperTint: "rose",
       message:
