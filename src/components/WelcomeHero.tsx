@@ -1,13 +1,16 @@
 "use client";
 
-import React from "react";
+import React, { useRef } from "react";
 import { motion } from "framer-motion";
-import { Heart, Sparkles, Upload } from "lucide-react";
+import { Camera, Heart, Sparkles, Upload } from "lucide-react";
 import { MemoryPhoto } from "@/types/scrapbook";
+import { fileToOptimizedDataUrl } from "@/lib/memoryStorage";
 import { BlossomSvg, BowSvg, ButterflySvg } from "./DreamyDecorations";
 
 interface WelcomeHeroProps {
   featuredPhotos: MemoryPhoto[];
+  heroPhotoSrc: string;
+  onUpdateHeroPhoto: (dataUrl: string) => void;
   onExploreClick: () => void;
   onAddPhotoClick: () => void;
   onPhotoClick: (photo: MemoryPhoto) => void;
@@ -15,11 +18,24 @@ interface WelcomeHeroProps {
 
 export function WelcomeHero({
   featuredPhotos,
+  heroPhotoSrc,
+  onUpdateHeroPhoto,
   onExploreClick,
   onAddPhotoClick,
   onPhotoClick,
 }: WelcomeHeroProps) {
   const previewSet = featuredPhotos.slice(0, 3);
+  const heroUploadRef = useRef<HTMLInputElement>(null);
+
+  const handleHeroPhotoChange = async (
+    e: React.ChangeEvent<HTMLInputElement>
+  ) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    const dataUrl = await fileToOptimizedDataUrl(file);
+    onUpdateHeroPhoto(dataUrl);
+    e.target.value = "";
+  };
 
   return (
     <section
@@ -84,21 +100,21 @@ export function WelcomeHero({
           >
             <BlossomSvg className="w-4 h-4" />
             <span className="text-xs sm:text-sm font-semibold tracking-wider uppercase text-[#C85C87]">
-              Namba Digital Pink Scrapbook
+              25.06.2021 – 20.12.2026 • Dinesh Special
             </span>
             <Heart className="w-3.5 h-3.5 text-[#E98BAF] fill-[#E98BAF] animate-heart-beat" />
           </motion.div>
 
           <h1 className="font-cursive text-5xl sm:text-6xl md:text-7xl leading-[1.12] text-[#B84877] drop-shadow-[0_2px_10px_rgba(255,214,229,0.9)]">
-            Ennoda Chinna Ulagathukku Vanakkam 🎀
+            Happiest Birthday Dear 💗🎀
           </h1>
 
           <p className="mt-5 font-serif-dreamy italic text-2xl sm:text-3xl text-[#6F3952] max-w-xl mx-auto lg:mx-0">
-            Azhagaana memories ellam sernthu vaazhura oru kutti pink ulagam.
+            Azhagaana memories ellam sernthu vaazhura namba kutti pink ulagam.
           </p>
 
           <p className="mt-4 text-sm sm:text-base text-[#7D485F] max-w-lg mx-auto lg:mx-0 leading-relaxed">
-            Pastel pages-kulla, Polaroid photos, kai-ezhuthu kadithangal, and soft isai-yoda—namba siricha ellaa nimishamum inga eppovume uyiroda irukkum.
+            Happy Birthday da Eruma Maaduuu! Pastel pages-kulla, Polaroid photos, kai-ezhuthu kadithangal, and soft isai-yoda—namba siricha ellaa nimishamum inga eppovume uyiroda irukkum.
           </p>
 
           <motion.div
@@ -150,12 +166,12 @@ export function WelcomeHero({
           </div>
         </motion.div>
 
-        {/* Right Floating Polaroid Collage */}
+        {/* Right Floating Polaroid Collage with Main Birthday Photo */}
         <motion.div
           initial={{ opacity: 0, scale: 0.94, y: 24 }}
           animate={{ opacity: 1, scale: 1, y: 0 }}
           transition={{ delay: 0.25, duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
-          className="lg:col-span-5 relative flex items-center justify-center min-h-[380px] sm:min-h-[450px]"
+          className="lg:col-span-5 relative flex items-center justify-center min-h-[400px] sm:min-h-[460px]"
         >
           {/* Decorative Halo Frame */}
           <div className="absolute inset-4 rounded-[3rem] bg-gradient-to-br from-white/70 to-[#FFD6E5]/55 border border-white/80 shadow-xl backdrop-blur-md" />
@@ -163,13 +179,13 @@ export function WelcomeHero({
             <BowSvg className="w-14 h-9 drop-shadow-sm" />
           </div>
 
-          <div className="relative w-full max-w-[360px] h-[360px] sm:h-[410px]">
+          <div className="relative w-full max-w-[370px] h-[380px] sm:h-[430px]">
             {previewSet[1] && (
               <motion.button
                 type="button"
                 onClick={() => onPhotoClick(previewSet[1])}
                 whileHover={{ scale: 1.05, rotate: -10, zIndex: 35 }}
-                className="polaroid-card absolute top-4 left-0 sm:-left-4 w-44 sm:w-48 -rotate-6 text-left cursor-pointer z-10"
+                className="polaroid-card absolute top-4 left-0 sm:-left-4 w-40 sm:w-48 -rotate-6 text-left cursor-pointer z-10"
               >
                 <div className="washi-tape absolute -top-2.5 left-1/2 -translate-x-1/2 h-4 w-16 -rotate-2 rounded-sm opacity-90" />
                 <div className="aspect-square w-full overflow-hidden rounded-lg bg-[#FFF0F5]">
@@ -190,7 +206,7 @@ export function WelcomeHero({
                 type="button"
                 onClick={() => onPhotoClick(previewSet[2])}
                 whileHover={{ scale: 1.05, rotate: 9, zIndex: 35 }}
-                className="polaroid-card absolute bottom-3 right-0 sm:-right-4 w-44 sm:w-48 rotate-6 text-left cursor-pointer z-20"
+                className="polaroid-card absolute bottom-3 right-0 sm:-right-4 w-40 sm:w-48 rotate-6 text-left cursor-pointer z-20"
               >
                 <div className="washi-tape absolute -top-2.5 left-1/2 -translate-x-1/2 h-4 w-16 rotate-3 rounded-sm opacity-90" />
                 <div className="aspect-square w-full overflow-hidden rounded-lg bg-[#FFF0F5]">
@@ -206,31 +222,45 @@ export function WelcomeHero({
               </motion.button>
             )}
 
-            {previewSet[0] && (
-              <motion.button
-                type="button"
-                onClick={() => onPhotoClick(previewSet[0])}
-                animate={{ y: [0, -6, 0] }}
-                transition={{ duration: 5, repeat: Infinity, ease: "easeInOut" }}
-                whileHover={{ scale: 1.05, rotate: 0 }}
-                className="polaroid-card absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-52 sm:w-60 rotate-1 text-left cursor-pointer z-30"
-              >
-                <div className="washi-tape absolute -top-3 left-1/2 -translate-x-1/2 h-5 w-20 rounded-sm opacity-95" />
-                <div className="aspect-[4/4] w-full overflow-hidden rounded-xl bg-[#FFF0F5]">
-                  <img
-                    src={previewSet[0].src}
-                    alt={previewSet[0].caption}
-                    className="h-full w-full object-cover object-top"
-                  />
-                </div>
-                <p className="mt-2.5 font-handwriting text-lg text-[#4F2035] line-clamp-1">
-                  {previewSet[0].caption}
-                </p>
-                <p className="text-[11px] font-semibold text-[#C85C87] tracking-wide">
-                  {previewSet[0].date}
-                </p>
-              </motion.button>
-            )}
+            {/* Main Birthday Hero Polaroid */}
+            <motion.div
+              animate={{ y: [0, -6, 0] }}
+              transition={{ duration: 5, repeat: Infinity, ease: "easeInOut" }}
+              whileHover={{ scale: 1.04, rotate: 0 }}
+              className="polaroid-card absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-56 sm:w-64 rotate-1 text-left z-30"
+            >
+              <div className="washi-tape absolute -top-3 left-1/2 -translate-x-1/2 h-5 w-20 rounded-sm opacity-95" />
+              <div className="relative aspect-[4/4] w-full overflow-hidden rounded-xl bg-[#FFF0F5]">
+                <img
+                  src={heroPhotoSrc}
+                  alt="Happiest Birthday Dear Dinesh"
+                  onClick={() => previewSet[0] && onPhotoClick({ ...previewSet[0], src: heroPhotoSrc, caption: "Happiest Birthday Dear Dinesh 🎂💗" })}
+                  className="h-full w-full object-cover object-top cursor-pointer"
+                />
+                <input
+                  ref={heroUploadRef}
+                  type="file"
+                  accept="image/*"
+                  className="hidden"
+                  onChange={handleHeroPhotoChange}
+                />
+                <button
+                  type="button"
+                  onClick={() => heroUploadRef.current?.click()}
+                  title="Upload Birthday Photo"
+                  className="absolute bottom-2 right-2 inline-flex items-center gap-1 rounded-full bg-white/90 border border-[#F8BFD4] px-2.5 py-1 text-[11px] font-bold text-[#B84877] shadow-sm hover:bg-[#FFD6E5] transition cursor-pointer"
+                >
+                  <Camera className="w-3 h-3" />
+                  <span>Photo Maathu</span>
+                </button>
+              </div>
+              <p className="mt-2.5 font-handwriting text-xl text-[#4F2035] line-clamp-1">
+                Happiest Birthday Dear 🎂💗
+              </p>
+              <p className="text-[11px] font-semibold text-[#C85C87] tracking-wide">
+                Dinesh • 20.12.2026
+              </p>
+            </motion.div>
           </div>
         </motion.div>
       </div>

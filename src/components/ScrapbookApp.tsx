@@ -248,6 +248,8 @@ export function ScrapbookApp() {
       <main className="relative z-20">
         <WelcomeHero
           featuredPhotos={data.photos}
+          heroPhotoSrc={data.dineshPhotoSrc ?? "/images/dinesh-mem-01.jpg"}
+          onUpdateHeroPhoto={handleUpdateDineshPhoto}
           onExploreClick={handleExploreClick}
           onAddPhotoClick={() => setAddModalOpen(true)}
           onPhotoClick={(photo) => setLightboxPhoto(photo)}
